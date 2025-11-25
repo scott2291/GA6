@@ -5,6 +5,8 @@ date: today
 date-format: long
 format: 
   html:
+    fig-align: center
+    fig-cap-location: top
     theme: cosmo
     toc: true  
 ---
@@ -82,7 +84,8 @@ metadata
 
 ### Data Wrangling
 
-1.  List all the datasets available in the `ggplot2` package. Read the data from inbuilt- dataset `midwest`. Save it as an object `midwest_datasets` and use the `midwest_datasets` to answer all the question 
+1.  List all the datasets available in the `ggplot2` package. Read the data from inbuilt- dataset `midwest`. Save it as an object `midwest_datasets` and use the `midwest_datasets` to answer all the question
+
 ```{r}
 # List all available datasets in ggplot2
 
@@ -93,7 +96,6 @@ data(package = "ggplot2")
 midwest_datasets <- midwest
 
 ```
-
 
 2.  Filter the rows with `poptotal > 30000` and `popdensity > 800`.
 
@@ -127,9 +129,55 @@ midwest_datasets |>
 ### Quarto and Data Visualization
 
 1.  Create the violin plot with `state` in x-axis and `area` in y-axis. Facet the plot based on the `category`.
+
+```{r }
+#| warning: false
+midwest_datasets |>
+  drop_na(state, area, category) |>
+  ggplot(aes(x = state, y = area)) +
+  geom_violin() +
+  facet_wrap(vars(category))
+
+```
+
 2.  Create a violin plot again with `state` in x-axis and `poptotal` in y-axis. Add the jitter points on the plot and color just the points based on the `category`. Is this point color global or local mapping? please explain.
+
+```{r}
+
+midwest_datasets |>
+  ggplot(aes(x = state, y = poptotal)) +
+  geom_violin() +
+  geom_jitter(aes(color = category))
+  
+
+```
+
+The color is locally mapped to the jitter geometry because the color is specified with the specific geometry and not in the `ggplot()` aesthetics. In order for the color to be globally mapped, the color aesthetic would have to be specified in the first layer.
+
 3.  In the above plot change the theme to `theme_bw` and color the `state` manually instead of using default colors. Add the title of the plot using the **code chunk options**. Save this plot as an object `violin_plot`.
+
+```{r}
+#| fig-cap: "Total Populations Distribution by State"
+
+violin_plot <- midwest_datasets |>
+  ggplot(aes(x = state, y = poptotal)) +
+  geom_violin() +
+  geom_jitter(aes(color = state)) +
+  scale_color_manual(values = c("blue", "green", "red", "purple", "orange")) +
+  theme_bw()
+
+violin_plot
+
+```
+
+
 4.  Export the `violin_plot` and label it as `violoin_plot.png` in your current working repository.
+
+```{r}
+ggsave(filename = "violin_plot.png",
+       plot = violin_plot)
+
+```
 
 ### Publish your repo on Github
 
