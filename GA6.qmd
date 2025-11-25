@@ -84,14 +84,45 @@ metadata
 
 1.  List all the datasets available in the `ggplot2` package. Read the data from inbuilt- dataset `midwest`. Save it as an object `midwest_datasets` and use the `midwest_datasets` to answer all the question 
 ```{r}
+# List all available datasets in ggplot2
 
+data(package = "ggplot2")
+
+# read data from midwest dataset
+
+midwest_datasets <- midwest
 
 ```
 
 
 2.  Filter the rows with `poptotal > 30000` and `popdensity > 800`.
+
+```{r}
+midwest_datasets |>
+  filter(poptotal > 30000 & popdensity > 800)
+
+```
+
 3.  Select first 11 variables of the dataset. Create a new column named `asian_ameri` in `midwest_datasets` object by dividing `popasian` by `popamerindian` and sort `asian_ameri` in descending order. Save this output as `new_dataset` object
+
+```{r}
+new_dataset <- midwest_datasets |>
+  select(PID, county, state, area, poptotal, popdensity, popwhite, popblack, popamerindian, popasian, popother) |>
+  mutate(asian_ameri = popasian / popamerindian) |>
+  arrange(desc(asian_ameri))
+
+new_dataset
+
+```
+
 4.  Compute the total mean population per state and name the mean column as `poptotal`.
+
+```{r}
+midwest_datasets |>
+  group_by(state) |>
+  summarise(poptotal = mean(poptotal))
+
+```
 
 ### Quarto and Data Visualization
 
