@@ -182,4 +182,7 @@ ggsave(filename = "violin_plot.png",
 ### Publish your repo on Github
 
 1.  Create a repository on GitHub, connect it to your local repo, and push your local repo to GitHub.
+    > done!
+
 2.  Create a new issue and tag GitHub users `menukabh` and `jelmerp`, asking us to take a look at your assignment.
+    > done!
