@@ -9,23 +9,98 @@ format:
     toc: true  
 ---
 
-## Quarto
+### Setting up & Git
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+1.  Open your R studio server at OSC. Create a new dir for this assignment, `/fs/ess/PAS2880/users/$USER/GA6`, *This should be your working dir for the entire assignment.*
 
-## Running Code
+    > done!
 
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+2.  Create an empty quarto file and save it inside the GA6 directory as `GA6.qmd`. This should be your main document for the assignment. **Make this document self-contained and render it to HTML**. In the YAML header, add the author name, date, change theme to cosmo.
+
+    > done!
+
+3.  You can initialize a Git repository `GA6` either by `opening a VS code by` following the instructions taught by Jelmer or use the terminal pane available in R next to console. Commit to the repo at least once before your push it to remote repo.
+
+    > done!
+
+## Main Assignment
+
+### R basics
+
+1.  Create a character vector fav_food with five names of your favorite food. Replace third element of the vector with a bird name and extract first and fifth element.
 
 ```{r}
-1 + 1
+# Create a vector containing my foods I like
+
+fav_food <- c("pizza", "strawberries", "yogurt", "chicken", "pasta")
+fav_food
+
+# replace the thrid element with the name of a bird
+
+fav_food[3] <- "Woodpecker"
+fav_food
+
+# Extract the first and fifth element of the vector
+
+fav_food[c(1,5)]
 ```
 
-You can add options to executable code like this
+2.  Load the `tidyverse` package. We have seen in the class that when we load the `tidyverse` package, we see many warnings. Use the code chunk option to hide the warning. Read your `metadata.tsv` file from the `garrigos-data/meta` directory and save it as object `metadata`. Write down the data structure of the `metadata`, number of variables, and rows.
+
+```{r warning=FALSE}
+# Load libraries
+
+library(tidyverse)
+
+# read in data
+
+metadata <- read_tsv(file = "../garrigos-data/meta/metadata.tsv")
+
+# Data structure
+
+typeof(metadata)
+
+# Number of variables and rows
+
+glimpse(metadata)
+
+```
+
+According to the code chunk above, the data structure for our `metadata` object is a list, there are 3 variables, and 22 rows.
+
+3.  In the `metadata` object, replace the `dpi` with `_dpi` of the `time` variable and `cathemerium` with `cath` of the `treatment` variable.
 
 ```{r}
-#| echo: false
-2 * 2
+
+metadata <- metadata |>
+  mutate(time = sub(pattern = "dpi", replacement = "_dpi", x = time)) |>
+  mutate(treatment = sub(pattern = "cathemerium", replacement = "cath", x = treatment))
+
+metadata
+
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+### Data Wrangling
+
+1.  List all the datasets available in the `ggplot2` package. Read the data from inbuilt- dataset `midwest`. Save it as an object `midwest_datasets` and use the `midwest_datasets` to answer all the question 
+```{r}
+
+
+```
+
+
+2.  Filter the rows with `poptotal > 30000` and `popdensity > 800`.
+3.  Select first 11 variables of the dataset. Create a new column named `asian_ameri` in `midwest_datasets` object by dividing `popasian` by `popamerindian` and sort `asian_ameri` in descending order. Save this output as `new_dataset` object
+4.  Compute the total mean population per state and name the mean column as `poptotal`.
+
+### Quarto and Data Visualization
+
+1.  Create the violin plot with `state` in x-axis and `area` in y-axis. Facet the plot based on the `category`.
+2.  Create a violin plot again with `state` in x-axis and `poptotal` in y-axis. Add the jitter points on the plot and color just the points based on the `category`. Is this point color global or local mapping? please explain.
+3.  In the above plot change the theme to `theme_bw` and color the `state` manually instead of using default colors. Add the title of the plot using the **code chunk options**. Save this plot as an object `violin_plot`.
+4.  Export the `violin_plot` and label it as `violoin_plot.png` in your current working repository.
+
+### Publish your repo on Github
+
+1.  Create a repository on GitHub, connect it to your local repo, and push your local repo to GitHub.
+2.  Create a new issue and tag GitHub users `menukabh` and `jelmerp`, asking us to take a look at your assignment.
